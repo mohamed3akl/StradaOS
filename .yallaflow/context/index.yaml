@@ -2321,7 +2321,42 @@
       ],
       "createdAt": "2026-11-25T08:16:40.765Z",
       "updatedAt": "2026-11-25T08:16:40.765Z"
+    },
+    {
+      "id": "CTX-0051",
+      "area": "convention",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "StradaOS activities that should show the screen saver create a ScreenSaver (pref saver_secs, default 5 s, 0 = off), forward onResume/onPause, and route dispatchTouchEvent/dispatchKeyEvent through it; the overlay is added to the window decor so setContentView rebuilds do not remove it. It only sees StradaOS's own touches.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0023",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "app/src/main/java/com/stradaos/launcher/ScreenSaver.java",
+          "contentHash": "sha256:756f662291bbadad7182f2c96a6a74fd3d9893dc5b961391d35b197fd913037a",
+          "gitCommit": "47310ee9b8b9b3a441c6bab6afecc500346a725f",
+          "workingTree": "untracked"
+        }
+      ],
+      "verifiedAt": "2026-12-21T08:42:51.637Z",
+      "verifiedAtCommit": "47310ee9b8b9b3a441c6bab6afecc500346a725f",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-21T08:42:51.637Z",
+          "workId": "PF-0023",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-21T08:42:51.637Z",
+      "updatedAt": "2026-12-21T08:42:51.637Z"
     }
   ],
-  "updatedAt": "2026-11-25T08:16:40.765Z"
+  "updatedAt": "2026-12-21T08:42:51.637Z"
 }

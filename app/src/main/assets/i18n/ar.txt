@@ -774,3 +774,8 @@ Apagada · toca ▶ para escuchar	متوقف · اضغط ▶ للاستماع
 Sonando	قيد التشغيل
 Punto en el mapa	دبوس على الخريطة
 Termina la ruta para elegir otro destino	أنهِ المسار لاختيار وجهة أخرى
+Salvapantallas	شاشة التوقف
+Aparece después de	تظهر بعد
+Sin tocar la pantalla de StradaOS: muestra el reloj y la radio o la música. Un toque lo cierra. Mientras navegas no aparece	عند عدم لمس شاشة StradaOS: تعرض الساعة والراديو أو الموسيقى. لمسة واحدة تغلقها. لا تظهر أثناء الملاحة
+Apagado	متوقفة
+Apagada	متوقف

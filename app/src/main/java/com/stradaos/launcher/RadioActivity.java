@@ -63,6 +63,11 @@ public class RadioActivity extends Activity {
         android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
         s = Math.min(Math.max(dm.widthPixels, dm.heightPixels) / 1024f, Math.min(dm.widthPixels, dm.heightPixels) / 600f);
         build();
+        saver = new ScreenSaver(this, prefs, new ScreenSaver.Source() {
+            public String[] media() { return Main.radioMedia(RadioActivity.this, prefs); }
+            public Bitmap art() { return null; }
+            public boolean allowed() { return true; }
+        });
     }
 
     @Override
@@ -70,12 +75,29 @@ public class RadioActivity extends Activity {
         super.onResume();
         try { registerReceiver(status, new IntentFilter(RadioTuner.STATUS)); } catch (Throwable ignored) { }
         render();
+        saver.onResume();
     }
 
     @Override
     protected void onPause() {
+        saver.onPause();
         try { unregisterReceiver(status); } catch (Throwable ignored) { }
         super.onPause();
+    }
+
+    // salvapantallas: reloj y la emisora que suena (ver ScreenSaver)
+    private ScreenSaver saver;
+
+    @Override
+    public boolean dispatchTouchEvent(android.view.MotionEvent e) {
+        if (saver != null && saver.onTouch(e)) return true;
+        return super.dispatchTouchEvent(e);
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(android.view.KeyEvent e) {
+        if (saver != null) saver.onKey(e);
+        return super.dispatchKeyEvent(e);
     }
 
     // ───────────────────────── vista ─────────────────────────

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 9
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-21T08:35:51.390Z",
+      "completedAt": "2026-12-21T08:35:51.390Z",
+      "summary": "Main (home) renders the player from curTitle/curArtist/curSource/curArt or radio (renderRadio, RadioTuner); clock format from prefs 'clock' with I18n.sdf/datePattern (updateClock). RadioActivity and MusicActivity (LocalPlayer title/artist/art/isPlaying) are separate full-screen activities. NavActivity is the navigation screen. Settings sections are built in Main.showSettings0 with segmented()/toggle()."
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-21T08:35:52.544Z",
+      "completedAt": "2026-12-21T08:35:52.544Z",
+      "summary": "REQ-001/002, AC-001/002 recorded. Scope: StradaOS's own screens (home, radio, music) - other apps' touches cannot be seen without an overlay/accessibility service."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-21T08:42:32.740Z",
+      "completedAt": "2026-12-21T08:42:32.740Z",
+      "summary": "New ScreenSaver: overlay on the window decor, idle timer from saver_secs (default 5 s; 0 = off) reset by dispatchTouchEvent/dispatchKeyEvent; the closing touch is swallowed, keys still work; shows only with window focus and when the source allows; big clock (12/24 h setting) + day/date, media row (label, title, subtitle, art or radio/music icon), refreshed every 2 s, shifts every minute against burn-in. Hooked into Main (radio or player track; not while a route is active), RadioActivity (station) and MusicActivity (song + art). Settings > Appearance > Screen saver (Off/5 s/30 s/1 min/5 min). en/ar strings, README, changelog."
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-21T08:42:48.434Z",
+      "completedAt": "2026-12-21T08:42:48.434Z",
+      "summary": "V-001 build + emulator checks: saver after 5 s on home/radio/music, tap closes without pressing underneath, radio station and demo song with art, clock-only when nothing plays, setting Off/5 s. Not checked: hiding during an active route (ruling, code path only)."
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-12-21T08:42:50.220Z",
+      "completedAt": "2026-12-21T08:42:50.220Z",
+      "summary": "Both acceptance criteria satisfied on the emulator."
+    }
+  },
+  "rulings": [
+    {
+      "decision": "Added a Screen saver setting (Off, 5 s, 30 s, 1 min, 5 min; default 5 s as requested) and no screen saver while a navigation route is being guided on the home screen",
+      "reason": "A 5-second saver would hide turn-by-turn guidance on the home map card while driving, and some users will want it off or slower",
+      "costIfWrong": "User may want it during navigation; one-line change",
+      "createdAt": "2026-12-21T08:35:54.733Z"
+    }
+  ],
+  "history": [],
+  "updatedAt": "2026-12-21T08:42:50.220Z"
+}

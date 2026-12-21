@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "limitations": [
+    {
+      "id": "DL-001",
+      "type": "not-inspected",
+      "area": "integration",
+      "summary": "Screen saver not checked during an active navigation route, nor on the car",
+      "reason": "Emulator run covered home/radio/music idle, closing tap, media and the setting; the no-saver-while-navigating rule was not exercised",
+      "recordedAt": "2026-12-21T08:42:50.657Z"
+    }
+  ],
+  "updatedAt": "2026-12-21T08:42:50.657Z"
+}

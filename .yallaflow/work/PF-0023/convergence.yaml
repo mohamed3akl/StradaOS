@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-21T08:42:48.915Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "47310ee9b8b9b3a441c6bab6afecc500346a725f",
+        "verificationRunIds": [
+          "V-001"
+        ]
+      },
+      "summary": "Assessed after V-001 (build) and emulator runs (API 19): home, radio screen and music screen; demo track via the debug test hook; settings Off/5 s.",
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "After 5 s without touches the saver covered the home, radio and music screens; a tap over the Radio dock button only closed it (Main stayed on top, nothing opened); Off in settings stopped it (no saver after 9 s) and 5 s brought it back.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "app/src/main/java/com/stradaos/launcher/ScreenSaver.java",
+              "symbol": "onTouch",
+              "contentHash": "sha256:756f662291bbadad7182f2c96a6a74fd3d9893dc5b961391d35b197fd913037a",
+              "gitCommit": "47310ee9b8b9b3a441c6bab6afecc500346a725f",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "app/src/main/java/com/stradaos/launcher/Main.java",
+              "symbol": "dispatchTouchEvent",
+              "contentHash": "sha256:7d724a61e9563b0f84312d6bd69c3595a1e995b9332ef20c1e20a0382141630a",
+              "gitCommit": "47310ee9b8b9b3a441c6bab6afecc500346a725f",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "bash -c \"./gradlew.bat assembleDebug -q 2>&1 | grep -i error && exit 1; MSYS_NO_PATHCONV=1 /c/Users/moham/AppData/Local/Android/Sdk/platform-tools/adb.exe shell run-as com.stradaos.launcher.debug cat shared_prefs/launcher.xml | grep saver_secs\" (passed)",
+              "workId": "PF-0023",
+              "verificationRunId": "V-001"
+            },
+            {
+              "type": "runtime",
+              "description": "emulator screenshots 2026-12-21 (home, radio, music, settings Off)"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "Saver showed 10:39 with 'Monday, December 21 · AM' (12 h auto format); radio: 'RADIO · test name · FM 98.5 MHz' with Off/Playing; Bluetooth demo track: title, artist and artwork; music screen with nothing playing: clock only.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "app/src/main/java/com/stradaos/launcher/ScreenSaver.java",
+              "symbol": "render",
+              "contentHash": "sha256:756f662291bbadad7182f2c96a6a74fd3d9893dc5b961391d35b197fd913037a",
+              "gitCommit": "47310ee9b8b9b3a441c6bab6afecc500346a725f",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "app/src/main/java/com/stradaos/launcher/Main.java",
+              "symbol": "radioMedia",
+              "contentHash": "sha256:7d724a61e9563b0f84312d6bd69c3595a1e995b9332ef20c1e20a0382141630a",
+              "gitCommit": "47310ee9b8b9b3a441c6bab6afecc500346a725f",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "bash -c \"./gradlew.bat assembleDebug -q 2>&1 | grep -i error && exit 1; MSYS_NO_PATHCONV=1 /c/Users/moham/AppData/Local/Android/Sdk/platform-tools/adb.exe shell run-as com.stradaos.launcher.debug cat shared_prefs/launcher.xml | grep saver_secs\" (passed)",
+              "workId": "PF-0023",
+              "verificationRunId": "V-001"
+            },
+            {
+              "type": "runtime",
+              "description": "emulator screenshots 2026-12-21"
+            }
+          ]
+        }
+      ],
+      "unrequested": []
+    }
+  ],
+  "updatedAt": "2026-12-21T08:42:48.915Z"
+}

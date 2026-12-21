@@ -774,3 +774,8 @@ Apagada · toca ▶ para escuchar	Off · tap ▶ to listen
 Sonando	Playing
 Punto en el mapa	Dropped pin
 Termina la ruta para elegir otro destino	End the route to choose another destination
+Salvapantallas	Screen saver
+Aparece después de	Shows after
+Sin tocar la pantalla de StradaOS: muestra el reloj y la radio o la música. Un toque lo cierra. Mientras navegas no aparece	With no touch on the StradaOS screen: shows the clock and the radio or music. A touch closes it. It doesn't show while navigating
+Apagado	Off
+Apagada	Off

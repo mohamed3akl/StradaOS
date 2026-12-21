@@ -66,6 +66,28 @@ public class MusicActivity extends Activity implements LocalPlayer.Listener {
         // si hay algo sonando, abrir directamente su carpeta
         File cur = player.current();
         if (cur != null && cur.getParentFile() != null && player.isScanned()) showFolder(cur.getParent());
+        saver = new ScreenSaver(this, getSharedPreferences("launcher", MODE_PRIVATE), new ScreenSaver.Source() {
+            public String[] media() {
+                return player.hasTrack() ? new String[]{I18n.t("Música"), player.title(), player.artist()} : null;
+            }
+            public Bitmap art() { return player.art(); }
+            public boolean allowed() { return true; }
+        });
+    }
+
+    // salvapantallas: reloj y la canción que suena (ver ScreenSaver)
+    private ScreenSaver saver;
+
+    @Override
+    public boolean dispatchTouchEvent(android.view.MotionEvent e) {
+        if (saver != null && saver.onTouch(e)) return true;
+        return super.dispatchTouchEvent(e);
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(android.view.KeyEvent e) {
+        if (saver != null) saver.onKey(e);
+        return super.dispatchKeyEvent(e);
     }
 
     @Override
@@ -79,10 +101,12 @@ public class MusicActivity extends Activity implements LocalPlayer.Listener {
         player.addListener(this);
         render();
         h.post(tick);
+        if (saver != null) saver.onResume();
     }
 
     @Override
     protected void onPause() {
+        if (saver != null) saver.onPause();
         player.removeListener(this);
         h.removeCallbacks(tick);
         super.onPause();

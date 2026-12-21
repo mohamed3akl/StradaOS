@@ -190,6 +190,7 @@ public class Main extends Activity {
         root.setBackgroundColor(BG);
         I18n.applyDirection(root);
         setContentView(root);
+        saver = new ScreenSaver(this, prefs, saverSource());
         try {
             Location ll = lm.getLastKnownLocation(LocationManager.GPS_PROVIDER);
             if (ll == null) ll = lm.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
@@ -637,6 +638,7 @@ public class Main extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (saver != null) saver.onResume();
         if (homeFixing && SDK < 29) h.postDelayed(new Runnable() { public void run() { homeResult(); } }, 700);
         immersive();
         if (SDK >= 23 && !askedPerms) {
@@ -686,6 +688,7 @@ public class Main extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        if (saver != null) saver.onPause();
         stopPing();
         stopGps();
         h.removeCallbacks(ticker);
@@ -3161,6 +3164,47 @@ public class Main extends Activity {
         return (sec / 60) + ":" + (sec % 60 < 10 ? "0" : "") + (sec % 60);
     }
 
+    // ───────────────────────── salvapantallas (ver ScreenSaver) ─────────────────────────
+
+    private ScreenSaver saver;
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent e) {
+        if (saver != null && saver.onTouch(e)) return true;
+        return super.dispatchTouchEvent(e);
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent e) {
+        if (saver != null) saver.onKey(e);
+        return super.dispatchKeyEvent(e);
+    }
+
+    /** Lo que suena para el salvapantallas: la radio o la pista del reproductor. Navegando no se muestra. */
+    private ScreenSaver.Source saverSource() {
+        return new ScreenSaver.Source() {
+            public String[] media() {
+                if (radioMode) {
+                    if (directRadio()) return radioMedia(Main.this, prefs);
+                    return trackTv != null ? new String[]{I18n.t("Radio"), trackTv.getText().toString(), null} : null;
+                }
+                if (curTitle == null && curArtist == null) return null;
+                return new String[]{curSource != null ? I18n.t(curSource) : "", curTitle != null ? curTitle : curArtist,
+                        curTitle != null ? curArtist : null};
+            }
+            public Bitmap art() { return radioMode ? null : curArt; }
+            public boolean allowed() { return !Nav.get(Main.this).active(); }
+        };
+    }
+
+    /** La radio de StradaOS para el salvapantallas: «Radio · FM», la emisora (nombre y frecuencia) y si suena. */
+    static String[] radioMedia(Context c, SharedPreferences p) {
+        int band = RadioTuner.band(p), khz = RadioTuner.khz(p);
+        String title = khz > 0 ? RadioTuner.title(p, band, khz) : I18n.t("Radio") + " " + (band == RadioTuner.FM ? "FM" : "AM");
+        String state = I18n.t(!RadioTuner.on ? "Apagada" : RadioTuner.seeking ? "Buscando emisora…" : "Sonando");
+        return new String[]{I18n.t("Radio"), title, state};
+    }
+
     private void renderTrack() {
         if (trackTv == null) return;
         if (radioMode) { renderRadio(); return; }
@@ -4265,6 +4309,15 @@ public class Main extends Activity {
         segmented(h, "Formato de hora", null, new String[]{"Auto", "12 h", "24 h"}, "12".equals(ck) ? 1 : "24".equals(ck) ? 2 : 0,
             new IntCb() { public void on(int i) {
                 prefs.edit().putString("clock", i == 1 ? "12" : i == 2 ? "24" : "auto").apply(); updateClock(); showSettings(2);
+            }});
+        LinearLayout sv = section(body, "Salvapantallas");
+        int secs = ScreenSaver.seconds(prefs), sel = 0;
+        for (int i = 0; i < ScreenSaver.SECS.length; i++) if (ScreenSaver.SECS[i] == secs) sel = i;
+        segmented(sv, "Aparece después de", "Sin tocar la pantalla de StradaOS: muestra el reloj y la radio o la música. Un toque lo cierra. Mientras navegas no aparece",
+            ScreenSaver.LABELS, sel, new IntCb() { public void on(int i) {
+                prefs.edit().putInt("saver_secs", ScreenSaver.SECS[i]).apply();
+                if (saver != null) saver.restart();
+                showSettings(2);
             }});
     }
 

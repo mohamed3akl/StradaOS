@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "When the screen is left untouched for 5 seconds a screen saver opens, and touching the screen again closes it.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-21T08:35:45.701Z",
+      "updatedAt": "2026-12-21T08:35:45.701Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "The screen saver shows a clock with the day and time, and the radio or music that is playing.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-21T08:35:45.701Z",
+      "updatedAt": "2026-12-21T08:35:45.701Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "On the StradaOS home, radio and music screens, after 5 seconds without a touch a full-screen screen saver opens; a touch closes it without pressing what is underneath, and the 5-second wait starts again.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-21T08:35:45.701Z",
+      "updatedAt": "2026-12-21T08:35:45.701Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-002",
+      "statement": "The screen saver shows the time (in the chosen 12/24 h format) and the day and date, plus what is playing: the radio station (name and frequency) or the song (title, artist, artwork when there is one); with nothing playing it shows only the clock.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-21T08:35:45.701Z",
+      "updatedAt": "2026-12-21T08:35:45.701Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-21T08:35:45.701Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-12-21T08:35:45.701Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-21T08:35:45.701Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-21T08:35:45.701Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-21T08:35:45.701Z"
+}

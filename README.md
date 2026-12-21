@@ -59,6 +59,7 @@
 - **A photo of your vehicle**, with the background removed by StradaOS.
 
 **🎨 Design your home screen**
+- **Screen saver:** after 5 seconds without a touch, StradaOS shows a big clock with the day and date, and the radio station or song that is playing. A touch closes it. Change the time or turn it off in *Settings → Appearance → Screen saver*; it doesn't show while navigating.
 - Player on the left or right, vehicle card shown or hidden.
 - **Normal, compact or side** button bar, with a vertical player for low wide screens like 1280×480, and a layout for wide screens like 1920×720.
 - **Light, dark, automatic, by schedule or following the system** theme, and 10 colors.

@@ -161,4 +161,17 @@
   - app/src/main/java/com/stradaos/launcher/LiveMapView.java (repository @ f504c3e)
   - bash -c "MSYS_NO_PATHCONV=1 /c/Users/moham/AppData/Local/Android/Sdk/platform-tools/adb.exe shell dumpsys activity top | grep -m1 -o "ACTIVITY com.stradaos.launcher.debug/com.stradaos.launcher.NavActivity"" (passed) (runtime, PF-0022 V-002)
 
+<!-- yallaflow-fact:CTX-0051 -->
+### CTX-0051 — StradaOS activities that should show the screen saver create a ScreenSaver (pref saver_secs, default 5 s, 0 = off), forward onResume/onPause, and route dispatchTouchEvent/dispatchKeyEvent through it; the overlay is added to the window decor so setContentView rebuilds do not remove it. It only sees StradaOS's own touches.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0023
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-21T08:42:51.637Z
+- **Verified:** 2026-12-21T08:42:51.637Z (commit 47310ee)
+- **Evidence:**
+  - app/src/main/java/com/stradaos/launcher/ScreenSaver.java (repository @ 47310ee)
+
 <!-- yallaflow-context:end -->

@@ -1,0 +1,45 @@
+{
+  "id": "PF-0023",
+  "type": "feature",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Screen saver: after 5 s untouched show clock and the radio/music playing; touch closes it",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-21T08:35:44.958Z",
+  "updatedAt": "2026-12-21T08:42:52.447Z",
+  "title": "Screen saver: after 5 s untouched show clock and the radio/music playing; touch closes it",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow feature --scope bounded`.",
+  "routedAt": "2026-12-21T08:35:44.984Z",
+  "workflow": "feature",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "implement",
+    "verify",
+    "converge"
+  ],
+  "behaviorContract": {
+    "registryVersion": 9,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation",
+      "verification",
+      "delivery-convergence"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-21T08:42:52.447Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}
